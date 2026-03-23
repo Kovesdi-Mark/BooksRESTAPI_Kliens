@@ -1,0 +1,16 @@
+{
+    "description": "REST API kliens tananyag",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Kövesdi Márk"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {}
+}
