@@ -13,9 +13,10 @@ class Router
         $parts = explode("/", $path);
 
         // Alapértelmezések
-        //...
+        $resource = $parts[0] ?: "books";
+        $action = $parts[1] ?? "index";
+        $id = $parts[2] ?? null;
 
-        return [];
+        return [$resource, $action, $id];
     }
-
 }
