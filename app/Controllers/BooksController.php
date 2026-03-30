@@ -3,8 +3,10 @@
 namespace App\Controllers;
 
 use App\Http\ApiRequest;
-use App\Views\Books\BooksView;
-use App\Views\Books\BooksFormView;
+use App\Views\Books\IndexView;
+use App\Views\Books\EditView;
+use App\Views\Books\CreateView;
+use App\Views\Books\ShowView;
 
 class BooksController
 {
@@ -18,7 +20,7 @@ class BooksController
     public function index() : string
     {
         $books = $this->api->get("/books");
-        return (new BooksView($books))->render();
+        return (new IndexView($books))->render();
     }
 
     public function create(): string
@@ -39,7 +41,7 @@ class BooksController
             exit;
         }
 
-        return (new BooksFormView())->render();
+        return (new CreateView())->render();
     }
 
     public function edit(?int $id): string
@@ -60,8 +62,8 @@ class BooksController
             exit;
         }
 
-        $county = $this->api->get("/counties/$id");
-        return (new BooksFormView($county))->render();
+        $books = $this->api->get("/counties/$id");
+        return (new EditView($books))->render();
     }
 
     public function delete(?int $id): void

@@ -15,6 +15,8 @@ class ApiRequest
     public function get(string $endpoint): array
     {
         $url = $this->baseUrl . $endpoint;
+        var_dump($url);
+        die;
         $json = file_get_contents($url);
 
         return json_decode($json, true);
